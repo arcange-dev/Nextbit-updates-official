@@ -351,8 +351,8 @@ a,button:not(:disabled),summary{transition-property:color,background-color,borde
 }
 
 /* Hero entrance cascade — first thing seen once the welcome screen lifts */
-.hero-title{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:80ms}
-.hero-title + p{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:170ms}
-.hero-title ~ div{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:250ms}
+html[data-booted] .hero-title{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:60ms}
+html[data-booted] .hero-title + p{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:150ms}
+html[data-booted] .hero-title ~ div{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:230ms}
 @keyframes hero-rise{from{opacity:0;translate:0 16px}}
 @media(prefers-reduced-motion:reduce){.hero-title,.hero-title + p,.hero-title ~ div{animation:none!important}}

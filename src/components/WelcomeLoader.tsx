@@ -8,7 +8,10 @@ export default function WelcomeLoader({ done }: { done: boolean }) {
   const [gone, setGone] = useState(false);
   useEffect(() => {
     if (!done) return;
-    const t = setTimeout(() => setGone(true), 700);
+    const t = setTimeout(() => {
+      document.documentElement.setAttribute("data-booted", "1");
+      setGone(true);
+    }, 700);
     return () => clearTimeout(t);
   }, [done]);
   if (gone) return null;
