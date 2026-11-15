@@ -29,8 +29,8 @@ export default function WelcomeLoader({ done }: { done: boolean }) {
           projects, Africa Tech coverage and live AI news &amp; models.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {FEATURES.map((f) => (
-            <span key={f} className="border border-line bg-card px-3 py-1.5 text-[11px] text-zinc-400">{f}</span>
+          {FEATURES.map((f, i) => (
+            <span key={f} className="chip-in border border-line bg-card px-3 py-1.5 text-[11px] text-zinc-400" style={{ animationDelay: `${120 + i * 45}ms` }}>{f}</span>
           ))}
         </div>
         <div className="mx-auto mt-9 h-[3px] w-56 overflow-hidden bg-line">

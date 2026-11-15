@@ -62,9 +62,9 @@ export default function CommandPalette({ navItems }: { navItems: NavItem[] }) {
     <div
       role="dialog" aria-modal="true" aria-label="Command palette"
       onMouseDown={(e) => e.target === e.currentTarget && setOpen(false)}
-      className="fixed inset-0 z-[80] flex items-start justify-center bg-black/70 pt-[12vh] backdrop-blur-sm"
+      className="overlay-fade fixed inset-0 z-[80] flex items-start justify-center bg-black/70 pt-[12vh] backdrop-blur-sm"
     >
-      <div className="w-[min(92vw,36rem)] overflow-hidden rounded-2xl border border-line bg-card shadow-2xl glow-cyber">
+      <div className="panel-pop w-[min(92vw,36rem)] overflow-hidden rounded-2xl border border-line bg-card shadow-2xl glow-cyber">
         <div className="flex items-center gap-3 border-b border-line px-4 py-3">
           <Search size={15} className="text-neon" aria-hidden />
           <input
@@ -86,7 +86,7 @@ export default function CommandPalette({ navItems }: { navItems: NavItem[] }) {
               key={r.id} role="option" aria-selected={i === sel}
               onMouseEnter={() => setSel(i)}
               onClick={() => { setOpen(false); r.run(); }}
-              className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 ${i === sel ? "bg-neon/10" : ""}`}
+              className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 ${i === sel ? "bg-neon/10" : ""}`}
             >
               <span className={`font-mono text-[9px] font-semibold uppercase tracking-[.15em] ${
                 r.group === "Stories" ? "text-cyber" : r.group === "AI Tools" ? "text-plasma" : "text-zinc-600"}`}>{r.group}</span>

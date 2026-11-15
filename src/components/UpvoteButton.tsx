@@ -50,7 +50,7 @@ export default function UpvoteButton({
       <button onClick={() => cast(1)} aria-label="Upvote" aria-pressed={mine === 1} className={`p-1 transition-colors ${mine === 1 ? "text-neon" : "text-zinc-600 hover:text-neon"}`}>
         <ChevronUp size={14} />
       </button>
-      <span aria-live="polite" className="min-w-5 text-center font-mono text-[11px] font-bold text-zinc-300">{count}</span>
+      <span key={count} aria-live="polite" className="count-pop min-w-5 text-center font-mono text-[11px] font-bold text-zinc-300">{count}</span>
       <button onClick={() => cast(-1)} aria-label="Downvote" aria-pressed={mine === -1} className={`p-1 transition-colors ${mine === -1 ? "text-red-400" : "text-zinc-600 hover:text-red-400"}`}>
         <ChevronDown size={14} />
       </button>

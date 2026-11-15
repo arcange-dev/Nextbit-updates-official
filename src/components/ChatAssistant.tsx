@@ -39,7 +39,7 @@ export default function ChatAssistant() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Close AI assistant" : "Open AI assistant"}
-        className="fixed right-4 bottom-4 z-[70] flex size-14 items-center justify-center rounded-full bg-neon text-black shadow-xl transition-transform hover:scale-110 glow-neon"
+        className="fixed right-4 bottom-4 z-[70] flex size-14 items-center justify-center rounded-full bg-neon text-black shadow-xl transition-transform duration-150 hover:scale-110 active:scale-95 glow-neon"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
@@ -47,8 +47,8 @@ export default function ChatAssistant() {
       <div
         role="dialog"
         aria-label="NextBit AI assistant"
-        className={`fixed right-4 bottom-20 z-[70] flex w-[min(92vw,24rem)] flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-2xl transition-all duration-200 ${
-          open ? "h-96 opacity-100" : "pointer-events-none h-0 opacity-0"
+        className={`fixed right-4 bottom-20 z-[70] flex w-[min(92vw,24rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-2xl transition-[height,opacity,translate,scale] duration-200 ease-out ${
+          open ? "h-96 translate-y-0 scale-100 opacity-100" : "pointer-events-none h-0 translate-y-3 scale-[.97] opacity-0"
         }`}
       >
         <header className="flex items-center gap-2 border-b border-line bg-black/40 px-4 py-3">
@@ -61,7 +61,7 @@ export default function ChatAssistant() {
           {msgs.map((m, i) => (
             <div
               key={i}
-              className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
+              className={`bubble-in max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
                 m.role === "user" ? "ml-auto bg-plasma/20 text-zinc-100" : "bg-white/[.04] text-zinc-300"
               }`}
             >

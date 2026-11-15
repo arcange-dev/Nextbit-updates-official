@@ -302,3 +302,50 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .toast-item.err{border-color:color-mix(in srgb,#ef4444 45%,transparent)}
 @keyframes toast-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @media(prefers-reduced-motion:reduce){.toast-item{animation:none}[data-tip]::after{transition:none}}
+
+/* ===== Motion system — animation-skill pass ===== */
+:root{
+  --motion-1:140ms;/* press + hover */
+  --motion-2:200ms;/* small UI */
+  --motion-3:280ms;/* cards, panels */
+  --ease-out-strong:cubic-bezier(.23,1,.32,1);
+  --ease-in-out-strong:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+
+/* Press feedback: every real control answers on pointer-down */
+button:not(:disabled):active,a[role="button"]:active{scale:.975}
+button.liquid-button:active{scale:1}
+button.glass-card:active,button[data-card]:active{scale:.995}
+
+/* Cheap colour/opacity transitions for functional controls */
+a,button:not(:disabled),summary{transition-property:color,background-color,border-color,box-shadow,opacity;transition-duration:var(--motion-1);transition-timing-function:ease}
+
+/* Scroll reveal. Uses translate/scale (not transform) so card hovers keep working */
+.reveal{opacity:0;translate:0 var(--reveal-y,16px);transition:opacity var(--motion-3) var(--ease-out-strong) var(--reveal-delay,0ms),translate calc(var(--motion-3) + 80ms) var(--ease-out-strong) var(--reveal-delay,0ms);will-change:opacity,translate}
+.reveal-card{--reveal-y:12px}
+.reveal.is-in{opacity:1;translate:0 0;will-change:auto}
+
+/* Overlays, palette, chat bubbles, chips */
+.overlay-fade{animation:overlay-in var(--motion-2) ease both}
+.panel-pop{animation:panel-pop var(--motion-3) var(--ease-out-strong) both}
+.bubble-in{animation:bubble-in 220ms var(--ease-out-strong) both}
+.chip-in{animation:pop-in 260ms var(--ease-out-strong) both}
+.count-pop{animation:count-pop 260ms var(--ease-out-strong)}
+@keyframes overlay-in{from{opacity:0}}
+@keyframes panel-pop{from{opacity:0;scale:.965;translate:0 -10px}}
+@keyframes pop-in{from{opacity:0;scale:.9}}
+@keyframes bubble-in{from{opacity:0;translate:0 6px;scale:.985}}
+@keyframes count-pop{50%{scale:1.16}}
+
+/* Motion only when the pointer can actually hover (no sticky hover on touch) */
+@media(hover:hover){
+  .marquee:hover{animation-play-state:paused}
+}
+
+@media(prefers-reduced-motion:reduce){
+  button:not(:disabled):active,a[role="button"]:active,button.glass-card:active{scale:1}
+  .reveal{opacity:1!important;translate:none!important;transition:none!important}
+  .overlay-fade,.panel-pop,.bubble-in,.chip-in,.count-pop{animation:none!important}
+  .marquee{animation:none!important}
+}
