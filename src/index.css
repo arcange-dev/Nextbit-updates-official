@@ -349,3 +349,10 @@ a,button:not(:disabled),summary{transition-property:color,background-color,borde
   .overlay-fade,.panel-pop,.bubble-in,.chip-in,.count-pop{animation:none!important}
   .marquee{animation:none!important}
 }
+
+/* Hero entrance cascade — first thing seen once the welcome screen lifts */
+.hero-title{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:80ms}
+.hero-title + p{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:170ms}
+.hero-title ~ div{animation:hero-rise .6s var(--ease-out-strong) both;animation-delay:250ms}
+@keyframes hero-rise{from{opacity:0;translate:0 16px}}
+@media(prefers-reduced-motion:reduce){.hero-title,.hero-title + p,.hero-title ~ div{animation:none!important}}

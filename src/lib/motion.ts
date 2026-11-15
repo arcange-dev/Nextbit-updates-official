@@ -38,6 +38,9 @@ export function initSiteMotion() {
   const skip = (el: HTMLElement) =>
     !!el.closest(".admin-shell, [role='dialog'], [data-no-reveal], header, footer, .toast-host, .back-bar");
 
+  // Never animate behind the first-load welcome screen: it would play unseen.
+  const booting = () => !!document.querySelector('[aria-label="Welcome to NextBit Updates"]');
+
   function tag(el: HTMLElement | null, index = 0, card = false) {
     if (!el || tagged > MAX_TAGGED || seen.has(el) || skip(el)) return;
     if (el.classList.contains("is-in")) return;
@@ -50,20 +53,23 @@ export function initSiteMotion() {
     if (index > 1) el.style.setProperty("--reveal-delay", `${Math.min((index - 1) * STAGGER, MAX_STAGGER * STAGGER)}ms`);
 
     if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-      // Already on screen: reveal on the next frame so there is no flash.
-      requestAnimationFrame(() => {
+      // Already on screen: still animate, one frame hidden then the transition runs,
+      // so content above the fold enters instead of snapping in unseen.
+      const start = 90 + Math.min(index, MAX_STAGGER) * STAGGER;
+      window.setTimeout(() => {
         el.classList.add("is-in");
         window.setTimeout(() => {
           el.classList.remove("reveal", "reveal-card");
           el.style.removeProperty("--reveal-delay");
-        }, 700);
-      });
+        }, 900);
+      }, start);
       return;
     }
     io.observe(el);
   }
 
   function scan() {
+    if (booting()) return;
     document.querySelectorAll<HTMLElement>("section").forEach((s) => tag(s, 0));
     document.querySelectorAll<HTMLElement>(".glass-card").forEach((card) => {
       const parent = card.parentElement;
