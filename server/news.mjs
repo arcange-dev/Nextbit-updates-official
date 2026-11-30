@@ -290,7 +290,7 @@ export async function getTrending({ topic = "all", limit = 60, refresh = false }
     const key = (item.url || item.title).toLowerCase();
     const titleKey = String(item.title || "")
       .toLowerCase()
-      .split(/\\s+[-|]\\s+/)[0]
+      .split(/\s+[-|]\s+/)[0]
       .replace(/[^a-z0-9]+/g, "")
       .slice(0, 80);
     if (!unique.has(key) && !seenTitles.has(titleKey)) {
