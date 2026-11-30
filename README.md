@@ -14,6 +14,10 @@ The next requested product expansion is documented in [the Devices, universal CM
 
 ## Main capabilities
 - Public technology homepage, search, news page, attributed external RSS headlines, article reader and share links.
+
+## GenAI Academy news source
+NextBit's live external-news aggregator also indexes the public GenAI Academy sitemap at https://academynews.genai.works/sitemap.xml. It imports a limited set of public post metadata (headline, short publisher description, publication date and canonical URL), attributes each item to GenAI Academy, and links readers to the original newsletter. It does **not** copy full newsletter bodies or rehost the publisher's artwork. The source importer caches its result for 30 minutes and requests a maximum of eight post pages per refresh. Obtain the publisher's permission or a licensed feed before expanding this to full-text republication or media reuse.
+
 - Admin-authored articles with drafts/publishing states, article thumbnails, image uploads, trusted-source registry and audit history.
 - ICT roadmaps, hardware/software projects, Africa Tech, opportunities and status integrations.
 - Comments and moderation, bookmarks, contact inbox, newsletter subscriptions, site settings, breaking-news banner and RSS feed.
