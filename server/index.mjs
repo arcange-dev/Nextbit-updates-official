@@ -1,6 +1,6 @@
 import {sendWelcome, maybeSendWeeklyDigest } from "./mailer.mjs";
 import express from "express";import cors from "cors";import helmet from "helmet";import morgan from "morgan";import rateLimit from "express-rate-limit";import dotenv from "dotenv";import bcrypt from "bcryptjs";import jwt from "jsonwebtoken";import path from "node:path";
-import fs from "node:fs";import{randomUUID}from"node:crypto";import{fileURLToPath}from"node:url";import{z}from"zod";import{initDb,hasDatabase,q,verifyDatabaseConnection,databaseInfo}from"./db.mjs";import{getTrending,syncTrendingToDb}from"./news.mjs";dotenv.config();
+import fs from "node:fs";import{randomUUID}from"node:crypto";import{fileURLToPath}from"node:url";import{z}from"zod";import{initDb,hasDatabase,q,verifyDatabaseConnection,databaseInfo}from"./db.mjs";import{getTrending,syncTrendingToDb,syncNewsSourcesToDb}from"./news.mjs";dotenv.config();
 const app=express();const PORT=Number(process.env.PORT||10000);const __prod=process.env.NODE_ENV==="production";
 let JWT_SECRET=process.env.JWT_SECRET||"";
 if(!JWT_SECRET||JWT_SECRET==="dev-only-change-me"){if(__prod){JWT_SECRET=[...globalThis.crypto.getRandomValues(new Uint8Array(48))].map(b=>b.toString(16).padStart(2,"0")).join("");console.warn("[NextBit][SECURITY] JWT_SECRET is not configured. A random secret was generated for this process; admin sessions will not survive restarts. Set a strong JWT_SECRET in Render.");}else{JWT_SECRET="dev-only-change-me";}};const __dirname=path.dirname(fileURLToPath(import.meta.url));const root=path.resolve(__dirname,"..");const dist=path.join(root,"dist");
@@ -200,4 +200,25 @@ const weeklyDevices=async()=>{try{const m=await import("./content.mjs");const ou
 const weeklyGithub=async()=>{try{const m=await import("./github.mjs");const out=await m.warmTrends();console.log("[NextBit] github best repos refreshed:",`${out.warmed}/${out.total} fields`)}catch(e){console.error("[NextBit] github refresh failed:",e?.message)}};
 setTimeout(()=>{weeklyDevices();weeklyGithub()},120*1000);
 setInterval(()=>{weeklyGithub()},6*60*60*1000);setInterval(()=>{weeklyDevices()},7*24*60*60*1000);setTimeout(()=>{maybeSendWeeklyDigest()},60*1000);
-let dbReady=await initDb();setInterval(async()=>{if(!dbReady){try{dbReady=await initDb()}catch(error){console.error("[NextBit] database retry failed",error)}}},60000);app.listen(PORT,"0.0.0.0",()=>console.log(`[NextBit] listening on 0.0.0.0:${PORT}; database=${dbReady?"ready":"not-ready"}`));
+let dbReady=await initDb();
+const syncSourceRegistry=async()=>{
+  if(!dbReady)return;
+  try{
+    const registered=await syncNewsSourcesToDb();
+    console.log(`[NextBit] news source registry synchronized: ${registered} sources.`);
+  }catch(error){
+    console.warn("[NextBit] news source registry sync failed:",error?.message||error);
+  }
+};
+if(dbReady)await syncSourceRegistry();
+setInterval(async()=>{
+  if(!dbReady){
+    try{
+      dbReady=await initDb();
+      if(dbReady)await syncSourceRegistry();
+    }catch(error){
+      console.error("[NextBit] database retry failed",error);
+    }
+  }
+},60000);
+app.listen(PORT,"0.0.0.0",()=>console.log(`[NextBit] listening on 0.0.0.0:${PORT}; database=${dbReady?"ready":"not-ready"}`));
