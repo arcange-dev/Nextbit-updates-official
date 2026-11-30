@@ -231,7 +231,7 @@ async function loadFeed(feed, refresh) {
       items = await fetchAcademyNews();
     } else {
       const parsed = await parser.parseURL(feed.url);
-      items = parsed.items.map(item => normalize({ item, feed }));
+      items = parsed.items.slice(0, 30).map(item => normalize({ item, feed }));
     }
     feedCache.set(feed.id, { at: Date.now(), items });
     return { items, error: null };
