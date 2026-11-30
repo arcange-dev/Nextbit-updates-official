@@ -5,5 +5,6 @@ insert into public.sources(name,url,reliability,verification_notes) values
 ('The Verge','https://www.theverge.com/','review','Publisher RSS; keep attribution and original link.'),
 ('Ars Technica','https://arstechnica.com/','review','Publisher RSS; keep attribution and original link.'),
 ('WIRED','https://www.wired.com/','review','Publisher RSS; keep attribution and original link.'),
-('NVIDIA','https://www.nvidia.com/','trusted','Official company feed.')
+('NVIDIA','https://www.nvidia.com/','trusted','Official company feed.'),
+('GenAI Academy','https://academynews.genai.works/','review','Metadata-only import from its public sitemap: headline, short description, date and canonical link. Do not republish full newsletter text or media without permission.')
 on conflict(url) do nothing;
