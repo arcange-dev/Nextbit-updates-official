@@ -78,3 +78,17 @@ npm start
 - AI, email delivery, GitHub API and OAuth features remain dependent on their respective credentials and provider rules.
 - CI runs `npm ci`, syntax-checks every backend module, runs the news-cache unit tests, and builds the production frontend. Automated browser/end-to-end tests are still a recommended next step.
 - Use `.gitignore` so local `node_modules/`, compiled `dist/`, secrets and test artifacts are not committed.
+
+## Expanded technology news sources
+
+The live news aggregator now includes 46 feed configurations across:
+- AI and research: OpenAI, Google AI, Google DeepMind, Hugging Face, AWS Machine Learning, Mistral, Apple Machine Learning Research, Google Research, NVIDIA and GenAI Academy.
+- Cybersecurity: BleepingComputer, Krebs on Security, The Hacker News, Dark Reading, CISA, the UK NCSC and Ubuntu Security Notices.
+- Electronics and hardware: Hackaday, Arduino, Adafruit, Raspberry Pi, Espressif and iFixit.
+- Africa technology: TechCabal and Techpoint Africa.
+- Developer and cloud: GitHub Blog, Stack Overflow Blog, InfoQ and Cloudflare.
+- Open research: arXiv AI, Computer Security, Robotics and Computer Vision.
+
+Feed requests are bounded to ten concurrent publishers, each publisher's successful response is cached for 15 minutes, and up to 30 recent items are considered per feed. The Sources registry is synchronized from the active feed configuration when the database is available, so administrators can see the publishers in the Sources panel.
+
+NextBit stores story metadata (headline, a short feed excerpt, date, attribution and the original source link). It does not copy full publisher articles. Use publisher-provided feed excerpts and images only in line with the applicable publisher terms and image licences. GenAI Academy remains metadata-only.
