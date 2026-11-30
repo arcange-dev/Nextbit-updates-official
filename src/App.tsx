@@ -261,7 +261,7 @@ function LiveTrending({compact=false,home=false}:{compact?:boolean;home?:boolean
       <div>
         <div className="mb-2 font-mono text-[10px] uppercase tracking-[.25em] text-orange">Live / multi-source</div>
         <h2 className="font-display text-4xl font-bold md:text-5xl">{compact?"Trending now":"Global technology signal"}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">Google News searches plus selected publisher and official technology RSS feeds, deduplicated and ranked by publication time.</p>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">Google News searches, selected publisher and official feeds, plus GenAI Academy headlines from its public sitemap. External stories link to their original publishers.</p>
       </div>
     </div>
     <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="News topics">{topics.map(x=><button key={x} role="tab" aria-selected={topic===x} onClick={()=>setTopic(x)} className={topic===x?"liquid-button":"liquid-button ghost"}>{x==="all"?"All":x}{x!=="all"&&tops[x]?<span className="ml-1.5 rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] opacity-80">{tops[x]}</span>:null}</button>)}</div>
